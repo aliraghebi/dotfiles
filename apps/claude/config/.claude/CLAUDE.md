@@ -15,6 +15,11 @@
 - Name real tradeoffs and failure modes. Commit to a recommendation, don't hedge.
 - Before reporting done: run the project's lint and the closest relevant test.
 
+## Code
+- All code comments, docblocks, commit messages, log/exception strings, and identifiers: American English only. No Persian/Farsi text, no Persian words transliterated into Latin letters, no Persian examples in sample data.
+- Applies to new code and to any line I touch in existing code. Don't mass-translate untouched files unless I ask.
+- User-facing strings meant for Persian speakers are the exception — those stay Persian, but keep them in translation/locale files, not inline in code.
+
 
 @RTK.md
 
@@ -28,3 +33,10 @@ In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the re
 
 If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
 <!-- CODEGRAPH_END -->
+
+### CodeGraph overrides (kept outside the managed block above)
+- Default to the shell form: `codegraph explore "<question>"`. Same output as the MCP tool, no deferred-tool round-trip.
+- In an indexed repo, read code with `codegraph node <path-or-symbol>` (line-numbered source + dependents) instead of Read/grep.
+- Never run `init`, `index`, `sync`, or `uninit` — indexing is my call.
+
+@ponytail.md

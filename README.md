@@ -80,6 +80,7 @@ config links. Re-run `dotfiles install <app>` to record them.
 
 | App | Platform | Description |
 |---|---|---|
+| ansible | macOS, Linux | Ansible — agentless configuration management and automation |
 | brew | macOS | Homebrew package manager |
 | btop | macOS, Linux | Resource monitor — CPU, memory, disks, network, processes |
 | chrome | macOS, Linux | Google Chrome web browser |
