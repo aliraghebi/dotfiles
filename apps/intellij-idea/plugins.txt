@@ -1,0 +1,11 @@
+Dart
+io.flutter
+com.localizely.flutter-intl
+com.flexible.swift
+com.jetbrains.php.blade
+com.laravel_idea.plugin
+ru.adelf.idea.dotenv
+com.github.deeepamin.gitlabciaid
+com.wakatime.intellij.plugin
+com.anthropic.code.plugin
+info.chrzanowski.customsplashscreen

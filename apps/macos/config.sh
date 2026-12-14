@@ -120,6 +120,29 @@ defaults write NSGlobalDomain AppleLanguages -array "en-US" "fa-IR"
 # Suppress "Last login" message in new terminal windows
 touch ~/.hushlogin
 
+# ── Appearance & units ────────────────────────────────────────────────────────
+defaults write NSGlobalDomain AppleMiniaturizeOnDoubleClick -bool false
+defaults write NSGlobalDomain AppleICUForce24HourTime -bool true
+defaults write NSGlobalDomain AppleMeasurementUnits -string "Centimeters"
+defaults write NSGlobalDomain AppleMetricUnits -bool true
+defaults write NSGlobalDomain AppleTemperatureUnit -string "Celsius"
+
+# ── Keyboard & pointer ────────────────────────────────────────────────────────
+# F1–F12 act as standard function keys
+defaults write NSGlobalDomain com.apple.keyboard.fnState -bool true
+defaults write NSGlobalDomain com.apple.mouse.scaling -float 2
+defaults write com.apple.AppleMultitouchMouse MouseButtonMode -string "TwoButton"
+defaults write com.apple.driver.AppleBluetoothMultitouch.mouse MouseButtonMode -string "TwoButton"
+
+# ── Dock magnification & window tiling ────────────────────────────────────────
+defaults write com.apple.dock magnification -bool true
+defaults write com.apple.dock largesize -int 68
+defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
+
+# ── Finder: list view, auto-empty Trash after 30 days ─────────────────────────
+defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
+defaults write com.apple.finder FXRemoveOldTrashItems -bool true
+
 # ── Restart affected applications ─────────────────────────────────────────────
 killall cfprefsd 2>/dev/null || true
 killall Finder 2>/dev/null || true

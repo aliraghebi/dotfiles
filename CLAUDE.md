@@ -27,6 +27,7 @@ feature needs them; hold the clean-code bar and add tests for any `lib/` change.
 | `dotfiles upgrade`       | same, for every app with `status: configured` |
 | `dotfiles remove <app>`  | unlink → revert backups → `remove.sh` |
 | `dotfiles uninstall <app>` | show plan → warn dependents → confirm → unlink → revert backups → `remove.sh` → `uninstall.sh` → reverse recorded artifacts |
+| `dotfiles preset [name…]` | no name: list presets; else `install` every app of each preset in order, de-duplicated (skips unsupported-OS and already-configured apps; continues past failures, exits 1 with the list) |
 | `dotfiles update`        | `git pull` only |
 | `dotfiles list`          | all apps with OS tag + status |
 
@@ -125,7 +126,7 @@ pkg_record apt docker-ce false            # already there before us
 - Re-recording the same `(kind, id)` is a no-op, so `install` stays idempotent
   and a re-run never downgrades ownership.
 - `require_script` records nothing — a vendor script can drop anything. The
-  caller records what it knows (`apps/starship/install.sh`).
+  caller records what it knows (`apps/just/install.sh`).
 - Apps configured before artifacts existed have no records; `uninstall` says so
   and removes links only. Re-running `install` re-records them.
 
@@ -144,6 +145,18 @@ still list this one in `APP_DEPS`.
 
 Plain scripts, no functions, no state writes. All `lib/*` helpers in scope.
 Must be **idempotent** — re-runs are expected and must be safe.
+
+---
+
+## Presets
+
+`presets/<name>.sh` sets `PRESET_DESCRIPTION` and `PRESET_APPS=(...)` — nothing
+else. Each app runs as a separate `dotfiles install` process so a failure keeps
+hard-fail semantics but does not stop the rest. `tests/test_presets.sh` fails if
+a preset names an app that does not exist. All named presets are validated
+before anything installs. `-y`/`--yes` (any command, any position) sets
+`DOTFILES_YES=1`: dependency prompts are answered yes; real input prompts
+(e.g. the WakaTime API key) still ask.
 
 ---
 
@@ -274,7 +287,7 @@ the work is done. Tests live in `tests/test_<module>.sh` and run via
 ## Known constraints
 
 - `remove` only unlinks; `uninstall` also removes the package.
-- No `install all` or profiles.
+- No `install all`; use presets (`presets/*.sh`) to install a group of apps.
 - `update` is `git pull` only — no auto-reconfig. `upgrade` is the app-level one.
 - `upgrade` needs an interactive TTY to prompt for deps; non-interactive runs
   upgrade the named app only.

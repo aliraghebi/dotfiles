@@ -26,6 +26,17 @@ export DOTFILES_DIR
 # ---------------------------------------------------------------------------
 # Source lib files
 # ---------------------------------------------------------------------------
+# A brew installed earlier in a multi-app run (preset) is not on this process's
+# PATH — the shellenv eval died with the child that installed it.
+if ! command -v brew >/dev/null 2>&1; then
+  for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+    if [[ -x "$_brew" ]]; then
+      eval "$("$_brew" shellenv)"
+      break
+    fi
+  done
+fi
+
 # shellcheck source=lib/log.sh
 source "$DOTFILES_DIR/lib/log.sh"
 # shellcheck source=lib/os.sh
@@ -45,7 +56,7 @@ source "$DOTFILES_DIR/lib/state.sh"
 
 _usage() {
   cat <<EOF
-Usage: dotfiles <command> [app]
+Usage: dotfiles [-y] <command> [app]
 
 Commands:
   install   <app>   Install and configure an app
@@ -53,8 +64,12 @@ Commands:
   upgrade   [app]   Upgrade an app to the latest version (no app = all configured)
   remove    <app>   Remove an app's config links
   uninstall <app>   Remove an app's config links and uninstall its software
+  preset    [name…] Install every app in the given presets, in order (no name = list presets)
   update            Pull latest dotfiles from git
   list              List all apps and their status
+
+Options:
+  -y, --yes         Install/upgrade dependencies without asking
 EOF
 }
 
@@ -125,6 +140,7 @@ _check_deps() {
 
   local dep
   local yes_to_all=false
+  [[ "${DOTFILES_YES:-}" == 1 ]] && yes_to_all=true
   for dep in "${deps[@]+"${deps[@]}"}"; do
     if ! _app_supports_os "$dep"; then
       info "Skipping dependency '$dep' — not supported on $(os_name)"
@@ -611,7 +627,7 @@ _upgrade_deps() {
       continue
     fi
 
-    if [[ "$_UPGRADE_DEPS_ALL" == false ]]; then
+    if [[ "$_UPGRADE_DEPS_ALL" == false && "${DOTFILES_YES:-}" != 1 ]]; then
       if [[ ! -t 0 ]]; then
         info "Skipping dependency '$dep' — non-interactive"
         continue
@@ -671,6 +687,89 @@ cmd_upgrade_all() {
   if [[ "$found" == false ]]; then
     info "No configured apps to upgrade"
   fi
+}
+
+# _load_preset <name> — sets PRESET_DESCRIPTION / PRESET_APPS, rejects unknown apps.
+_load_preset() {
+  local file="$DOTFILES_DIR/presets/$1.sh"
+  [[ -f "$file" ]] || { error "Unknown preset: $1 (see 'dotfiles preset')"; exit 1; }
+  PRESET_DESCRIPTION=""
+  PRESET_APPS=()
+  source "$file"
+
+  local app
+  for app in "${PRESET_APPS[@]}"; do
+    [[ -f "$DOTFILES_DIR/apps/$app/meta.sh" ]] || { error "Preset '$1' lists unknown app: $app"; exit 1; }
+  done
+}
+
+cmd_preset() {
+  if [[ $# -eq 0 ]]; then
+    local file name app total done_count row=0 color sym text
+    printf "\n%-4s %-14s %-6s %-20s  %s\n" "#" "PRESET" "APPS" "STATUS" "DESCRIPTION"
+    printf "%-4s %-14s %-6s %-20s  %s\n" "-" "------" "----" "------" "-----------"
+    for file in "$DOTFILES_DIR"/presets/*.sh; do
+      [[ -f "$file" ]] || continue
+      name=$(basename "$file" .sh)
+      _load_preset "$name"
+
+      # Only apps this OS can install count toward the status.
+      total=0
+      done_count=0
+      for app in "${PRESET_APPS[@]}"; do
+        _app_supports_os "$app" || continue
+        total=$((total + 1))
+        [[ "$(state_get_status "$app")" == "configured" ]] && done_count=$((done_count + 1))
+      done
+
+      if [[ $done_count -eq $total ]]; then
+        color="$_GREEN"; sym="✓"; text="Configured"
+      elif [[ $done_count -eq 0 ]]; then
+        color="$_RED"; sym="✗"; text="Not Configured"
+      else
+        color="$_YELLOW"; sym="~"; text="$done_count/$total Configured"
+      fi
+
+      row=$((row + 1))
+      # The symbol is a separate %s: bash 3.2 pads %-Ns by bytes, and these are multibyte.
+      printf "%-4s %-14s %-6s ${color}%s %-18s${_RESET}  %s\n" "$row" "$name" "${#PRESET_APPS[@]}" "$sym" "$text" "$PRESET_DESCRIPTION"
+    done
+    printf "\n"
+    return 0
+  fi
+
+  # Load every preset before installing anything so a typo fails up front.
+  # First occurrence wins, so presets run in the order given.
+  local name app apps=()
+  for name in "$@"; do
+    _load_preset "$name"
+    for app in "${PRESET_APPS[@]}"; do
+      case " ${apps[*]+"${apps[*]}"} " in
+        *" $app "*) ;;
+        *) apps+=("$app") ;;
+      esac
+    done
+  done
+
+  # Each app runs as its own process so one failure keeps its hard-fail
+  # semantics (`set -e` is ignored inside `( ... ) || ...`) without
+  # stopping the rest.
+  local failed=()
+  for app in "${apps[@]}"; do
+    if ! _app_supports_os "$app"; then
+      info "Skipping '$app' — not supported on $(os_name)"
+    elif [[ "$(state_get_status "$app")" == "configured" ]]; then
+      info "Skipping '$app' — already configured"
+    else
+      "$DOTFILES_DIR/bin/dotfiles" install "$app" || failed+=("$app")
+    fi
+  done
+
+  if [[ ${#failed[@]} -gt 0 ]]; then
+    error "Finished with failures: ${failed[*]}"
+    exit 1
+  fi
+  ok "Presets done: $*"
 }
 
 cmd_update() {
@@ -752,6 +851,16 @@ cmd_list() {
 # Main dispatch
 # ---------------------------------------------------------------------------
 
+# -y/--yes may appear anywhere; exported so per-app child processes inherit it.
+_args=()
+for _a in "$@"; do
+  case "$_a" in
+    -y|--yes) export DOTFILES_YES=1 ;;
+    *) _args+=("$_a") ;;
+  esac
+done
+set -- ${_args[@]+"${_args[@]}"}
+
 CMD="${1:-}"
 APP="${2:-}"
 
@@ -778,6 +887,9 @@ case "$CMD" in
   uninstall)
     [[ -n "$APP" ]] || { error "Usage: dotfiles uninstall <app>"; exit 1; }
     cmd_uninstall "$APP"
+    ;;
+  preset)
+    cmd_preset "${@:2}"
     ;;
   update)
     cmd_update

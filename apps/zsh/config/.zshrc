@@ -16,21 +16,22 @@ export SUDO_EDITOR
 TERM=xterm-256color
 export TERM
 
+# Homebrew — .zprofile is not tracked, so a fresh machine would have no brew on PATH
+for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+  [[ -x "$_brew" ]] && { eval "$("$_brew" shellenv)"; break; }
+done
+unset _brew
+
 # PATH additions
 [[ -d "$HOME/bin" ]] && path+=("$HOME/bin")
 [[ -d "$HOME/.local/bin" ]] && path+=("$HOME/.local/bin")
 [[ -d "$HOME/.cargo/bin" ]] && path+=("$HOME/.cargo/bin")
-[[ -d "$HOME/.orbstack/bin" ]] && path+=("$HOME/.orbstack/bin")
 
 # Oh My Zsh
 export ZSH="${ZSH:-$HOME/.oh-my-zsh}"
 DISABLE_AUTO_TITLE='true'
 
-if command -v starship >/dev/null 2>&1; then
-  eval "$(starship init zsh)"
-else
-  ZSH_THEME="gnzh"
-fi
+ZSH_THEME="gnzh"
 
 plugins=(
   git
@@ -70,7 +71,7 @@ fi
 # Cloud / Kubernetes
 export AWS_VAULT_BACKEND=file
 
-# Merge every cluster we know about — OrbStack writes its context to ~/.kube/config,
+# Merge every cluster we know about — container runtimes write their context to ~/.kube/config,
 # which a bare KUBECONFIG pointing at k3s.yaml would hide.
 [[ -f "$HOME/.kube/config" ]] && KUBECONFIG="$HOME/.kube/config"
 [[ -f "$HOME/.kube/k3s.yaml" ]] && KUBECONFIG="${KUBECONFIG:+$KUBECONFIG:}$HOME/.kube/k3s.yaml"
@@ -125,8 +126,13 @@ alias vi='nvim'
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
 
 # bun completions
-[ -s "/Users/ali/.bun/_bun" ] && source "/Users/ali/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+export PATH="$HOME/Library/Android/sdk/platform-tools:$PATH"
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac

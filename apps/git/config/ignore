@@ -1,37 +1,38 @@
+# Global gitignore: only files this machine and its tools create, which no
+# project ever wants committed. Project outputs (dist/, build/, vendor/, ...)
+# belong in each repo's own .gitignore, because some projects commit them.
+
 # macOS
 .DS_Store
 .AppleDouble
 .LSOverride
 ._*
 
-# editors
-.vscode/
+# Editors: per-user state. .vscode/ is not here: projects often share
+# .vscode/settings.json, launch.json and extensions.json.
 .idea/
 *.swp
 *.swo
 *~
+*.bak
+.ropeproject/
 
-# dotenv
+# Secrets: kept global as a safety net against committing credentials.
 .env
 .env.*
 !.env.example
+!.env.sample
+!.env.template
+!.env.dist
 
-# build artifacts
-node_modules/
-dist/
-build/
+# Language caches that are never source
 __pycache__/
-*.pyc
-*.pyo
+*.py[co]
+node_modules/
 
-### Misc
-.ropeproject/
-*.bak
-
-# Ruflo runtime
-.claude/memory.db
-.claude/settings.local.json
+# AI tooling runtime state (Claude Code local settings, Ruflo)
+**/.claude/settings.local.json
+**/.claude/memory.db
 .claude-flow/
 .swarm/
 ruvector.db
-**/.claude/settings.local.json

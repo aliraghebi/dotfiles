@@ -1,0 +1,8 @@
+<application>
+  <component name="UISettings">
+    <option name="HIDE_TOOL_STRIPES" value="true" />
+    <option name="REMEMBER_SIZE_FOR_EACH_TOOL_WINDOW_NEW_UI" value="true" />
+    <option name="SHOW_STATUS_BAR" value="false" />
+    <option name="WIDESCREEN_SUPPORT" value="true" />
+  </component>
+</application>

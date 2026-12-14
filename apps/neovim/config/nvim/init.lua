@@ -122,14 +122,3 @@ require("lazy").setup({
     },
   },
 })
-
--- Neovide
-if vim.g.neovide then
-  vim.o.guifont = "JetBrainsMono Nerd Font:h14"
-  vim.g.neovide_padding_top = 8
-  vim.g.neovide_padding_bottom = 8
-  vim.g.neovide_padding_left = 8
-  vim.g.neovide_padding_right = 8
-  vim.g.neovide_cursor_animation_length = 0.05
-  vim.g.neovide_scroll_animation_length = 0.3
-end

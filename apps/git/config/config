@@ -43,10 +43,6 @@
 [init]
   defaultBranch = main
 
-[user]
-  name = Ali Raghebi
-  email = aliraghebiii@gmail.com
-
 [fetch]
   parallel = 0
 

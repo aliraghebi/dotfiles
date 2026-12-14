@@ -1,0 +1,6 @@
+<application>
+  <component name="CustomSplashScreenSettings">
+    <option name="enabled" value="true" />
+    <option name="imagePath" value="$USER_HOME$/Library/Application Support/JetBrains/IntelliJIdea2026.3/splash.png" />
+  </component>
+</application>

@@ -45,7 +45,7 @@ dotfiles install neovim    # install + symlink config
 dotfiles config zsh        # re-apply config links for zsh
 dotfiles upgrade neovim    # upgrade neovim, prompting per dependency
 dotfiles upgrade           # upgrade every configured app
-dotfiles remove kitty      # remove symlinks, restore any backups
+dotfiles remove btop       # remove symlinks, restore any backups
 dotfiles uninstall btop    # remove symlinks and uninstall btop itself
 dotfiles update            # git pull latest
 ```
@@ -66,7 +66,7 @@ while something is being removed.
       brew_cask  font-jetbrains-mono
       apt        fonts-firacode   (present before dotfiles)
       path       /home/me/.local/share/fonts/JetBrainsMono
-  ! Still depended on by: neovide
+  ! Still depended on by: ghostty
   Uninstall 'fonts' — remove its config links and everything above? [y/N]
 ```
 
@@ -94,18 +94,13 @@ config links. Re-run `dotfiles install <app>` to record them.
 | just | macOS, Linux | just — command runner for project-specific recipes |
 | k9s | macOS, Linux | Kubernetes CLI dashboard |
 | keys | macOS, Linux | Add SSH public keys from GitHub to authorized_keys |
-| kitty | macOS | GPU-accelerated terminal emulator |
+| kiri | macOS | Kiri — container runtime compatible with the Docker CLI, Compose and buildx |
 | macos | macOS | macOS system defaults |
 | mise | macOS, Linux | mise — polyglot runtime and tool version manager |
 | mole | macOS | Mac cleanup, app uninstaller, disk analyzer and monitor |
-| neovide | macOS | GPU-accelerated GUI frontend for Neovim |
 | neovim | macOS, Linux | Hyperextensible Vim-based text editor |
-| orbstack | macOS | OrbStack — fast Docker and Linux VMs, Docker Desktop replacement |
-| raycast | macOS | Raycast launcher — app search, window management, script commands |
 | slack | macOS | Slack desktop application |
-| starship | macOS, Linux | Cross-shell prompt |
 | tmux | macOS, Linux | Terminal multiplexer |
-| vim | macOS, Linux | Vi IMproved text editor |
 | wakatime | macOS, Linux | WakaTime coding activity tracker |
 | xh | macOS, Linux | xh — friendly and fast tool for sending HTTP requests |
 | zsh | macOS, Linux | Z shell |
