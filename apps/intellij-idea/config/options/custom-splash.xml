@@ -1,6 +1,30 @@
 <application>
   <component name="CustomSplashScreenSettings">
+    <option name="cacheEntries">
+      <list>
+        <SplashCacheEntry>
+          <option name="fileName" value="hpkxg2rujc8mhma7sw.v2.ij" />
+          <option name="sha256" value="e016281515d27b3c980a6452a7d930ee461437dc3789027127af9426a1e01ef5" />
+        </SplashCacheEntry>
+        <SplashCacheEntry>
+          <option name="fileName" value="hpkxg2rujc8mhnj5z4.v2.ij" />
+          <option name="sha256" value="209c261c13400e1cc7c853d8c061375ed2b07ef8a6f9e34f2fc33c7492706347" />
+        </SplashCacheEntry>
+        <SplashCacheEntry>
+          <option name="fileName" value="hpkxg2rujc8mhos45c.v2.ij" />
+          <option name="sha256" value="6a161a9f3d88e646a9223a3a288e5df689f20569abc39ab82892528255e9aa0b" />
+        </SplashCacheEntry>
+        <SplashCacheEntry>
+          <option name="fileName" value="hpkxg2rujc8mhq12bk.v2.ij" />
+          <option name="sha256" value="780edfbc048f79f477bb9722eb9e1dcd9a1d9b2b3e85d1cbdf9ac188b5a94b2c" />
+        </SplashCacheEntry>
+        <SplashCacheEntry>
+          <option name="fileName" value="hpkxg2rujc8mhra0hs.v2.ij" />
+          <option name="sha256" value="4a93f419e02c2df13f33d37a9cd9ff5ffce1d8fa2d701b34e90a904ebef70cfd" />
+        </SplashCacheEntry>
+      </list>
+    </option>
     <option name="enabled" value="true" />
-    <option name="imagePath" value="$USER_HOME$/Library/Application Support/JetBrains/IntelliJIdea2026.3/splash.png" />
+    <option name="imagePath" value="$APPLICATION_CONFIG_DIR$/splash.png" />
   </component>
 </application>

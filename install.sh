@@ -262,13 +262,17 @@ ok "Symlinked $CLI_SRC → $CLI_DST"
 if echo ":$PATH:" | grep -q ":$LOCAL_BIN:"; then
   ok "$LOCAL_BIN is in your PATH"
 else
-  warn "$LOCAL_BIN is not in your PATH"
-  echo ""
-  echo "  Add this to your shell config (~/.zshrc, ~/.bashrc, etc.):"
-  echo "    export PATH=\"\$HOME/.local/bin:\$PATH\""
-  echo ""
-  echo "  Then reload your shell:"
-  echo "    source ~/.zshrc  # or source ~/.bashrc"
+  # Fresh machines have no rc file; the zsh app later replaces ~/.zshenv with a
+  # symlinked one that sets the same PATH.
+  case "$(basename "${SHELL:-zsh}")" in
+    bash) PATH_RC="$REAL_HOME/.bashrc" ;;
+    *)    PATH_RC="$REAL_HOME/.zshenv" ;;
+  esac
+  if ! _as_user grep -qsF '.local/bin' "$PATH_RC"; then
+    echo 'export PATH="$HOME/.local/bin:$PATH"' | _as_user tee -a "$PATH_RC" >/dev/null
+  fi
+  ok "Added $LOCAL_BIN to PATH in $PATH_RC"
+  info "Open a new terminal (or: source $PATH_RC) to use 'dotfiles'"
 fi
 
 # ---------------------------------------------------------------------------

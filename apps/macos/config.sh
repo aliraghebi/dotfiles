@@ -40,6 +40,13 @@ defaults write NSGlobalDomain InitialKeyRepeat -int 15
 # Apply keyboard shortcut changes
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 
+# ── sudo via Touch ID ─────────────────────────────────────────────────────────
+# sudo_local survives macOS updates (unlike editing /etc/pam.d/sudo). Needs
+# macOS 14+ and does not work inside tmux without pam_reattach.
+if ! grep -qs '^auth[[:space:]]\+sufficient[[:space:]]\+pam_tid.so' /etc/pam.d/sudo_local; then
+  echo 'auth       sufficient     pam_tid.so' | sudo tee /etc/pam.d/sudo_local >/dev/null
+fi
+
 # ── Spotlight ─────────────────────────────────────────────────────────────────
 # Search Applications only — disable all other categories
 defaults write com.apple.spotlight orderedItems -array \
@@ -74,6 +81,8 @@ defaults write com.apple.dock autohide-delay -float 0
 defaults write com.apple.dock show-recents -bool false
 defaults write com.apple.dock show-process-indicators -bool true
 defaults write com.apple.dock expose-group-apps -bool true
+# Unpin all default apps; running apps still show
+defaults write com.apple.dock persistent-apps -array
 
 # ── Menu Bar Clock ────────────────────────────────────────────────────────────
 defaults write com.apple.menuextra.clock ShowDate -int 1
@@ -109,8 +118,10 @@ defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 
 # ── Screenshots ───────────────────────────────────────────────────────────────
-mkdir -p "$HOME/Desktop/Screenshots"
-defaults write com.apple.screencapture location "$HOME/Desktop/Screenshots"
+# Copy to clipboard instead of saving a file (Cmd+Shift+5 options can still override)
+defaults write com.apple.screencapture target -string "clipboard"
+# Newer macOS reads per-mode keys, which override `target`
+defaults write com.apple.screencapture target-screenshot -string "clipboard"
 
 # ── Locale & Language ─────────────────────────────────────────────────────────
 defaults write NSGlobalDomain AppleLocale -string en_US
@@ -147,6 +158,7 @@ defaults write com.apple.finder FXRemoveOldTrashItems -bool true
 killall cfprefsd 2>/dev/null || true
 killall Finder 2>/dev/null || true
 killall Dock 2>/dev/null || true
+killall SystemUIServer 2>/dev/null || true
 
 ok "macOS defaults applied"
 

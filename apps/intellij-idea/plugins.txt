@@ -2,6 +2,7 @@ Dart
 io.flutter
 com.localizely.flutter-intl
 com.flexible.swift
+com.jetbrains.php
 com.jetbrains.php.blade
 com.laravel_idea.plugin
 ru.adelf.idea.dotenv

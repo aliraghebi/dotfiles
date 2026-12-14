@@ -89,7 +89,6 @@ config links. Re-run `dotfiles install <app>` to record them.
 | fonts | macOS, Linux | System fonts — JetBrains Mono, Fira Code, Nerd Fonts, Vazirmatn |
 | git | macOS, Linux | Git version control |
 | go | macOS, Linux | Go programming language and toolchain |
-| gopass | macOS, Linux | Password manager backed by git |
 | gpg | macOS, Linux | GNU Privacy Guard |
 | just | macOS, Linux | just — command runner for project-specific recipes |
 | k9s | macOS, Linux | Kubernetes CLI dashboard |

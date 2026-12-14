@@ -1,14 +1,5 @@
 #!/usr/bin/env bash
 
-# Configure gopass-jsonapi native messaging host for Chrome
-if command_exists gopass-jsonapi; then
-  info "Configuring gopass-jsonapi native messaging host for Chrome"
-  gopass-jsonapi configure --browser chrome
-  ok "gopass-jsonapi configured for Chrome"
-else
-  warn "gopass-jsonapi not found, skipping native messaging host setup"
-fi
-
 # Set Chrome as default browser
 if is_macos; then
   if command_exists defaultbrowser; then

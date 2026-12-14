@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Brew 6+ asks for confirmation by default; installs here must be unattended.
+export HOMEBREW_NO_ASK=1
+
 # ---------------------------------------------------------------------------
 # Resolve DOTFILES_DIR from this script's own location, following symlinks.
 # Works on macOS (no readlink -f) and Linux.
