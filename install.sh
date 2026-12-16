@@ -11,7 +11,7 @@ set -euo pipefail
 #   bash install.sh
 #   bash install.sh install
 
-REPO_URL="https://github.com/aliraghebiii/dotfiles.git"
+REPO_URL="https://github.com/aliraghebi/dotfiles.git"
 DOTFILES_TARGET=".dotfiles"
 
 # ---------------------------------------------------------------------------

@@ -6,7 +6,7 @@ A personal dotfiles manager for macOS and Linux. Installs, configures, and remov
 
 ```bash
 # Remote install (bootstraps everything)
-sudo bash -c "$(curl -sL https://github.com/aliraghebiii/dotfiles/raw/main/install.sh)"
+sudo bash -c "$(curl -sL https://github.com/aliraghebi/dotfiles/raw/main/install.sh)"
 
 # Or, if you already have the repo cloned
 bash install.sh
