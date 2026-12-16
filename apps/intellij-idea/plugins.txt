@@ -10,3 +10,4 @@ com.github.deeepamin.gitlabciaid
 com.wakatime.intellij.plugin
 com.anthropic.code.plugin
 info.chrzanowski.customsplashscreen
+org.jetbrains.android
