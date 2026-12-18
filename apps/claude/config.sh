@@ -21,3 +21,13 @@ if [[ ! -d "$HOME/.claude/.git" ]]; then
     || warn "claude-config checkout failed (existing files conflict or no access) — resolve manually in ~/.claude"
 fi
 git -C "$HOME/.claude" config core.hooksPath hooks
+
+# CodeGraph MCP server: its file watcher keeps project indexes in sync with edits.
+# Runs after the claude-config checkout because it also adds a hook to ~/.claude/settings.json.
+if command_exists codegraph; then
+  info "Registering CodeGraph MCP server for Claude Code"
+  codegraph install --yes --target claude --location global --no-permissions </dev/null
+  ok "CodeGraph MCP server registered"
+else
+  warn "codegraph not found, skipping MCP server registration"
+fi
