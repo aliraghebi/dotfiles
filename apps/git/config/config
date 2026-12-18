@@ -56,6 +56,13 @@
 [push]
 	autoSetupRemote = true
 
+; Sign with SSH keys. The key itself and commit.gpgSign live in config.local,
+; so a machine without a key never fails to commit.
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = ~/.config/git/allowed_signers
+
 [alias]
 	# delete local branches already merged into HEAD, keeping the long-lived ones
 	cleanup = "!f() { cur=$(git rev-parse --abbrev-ref HEAD); b=$(git branch --format='%(refname:short)' --merged HEAD | grep -vxE \"main|master|dev|develop|$cur\"); [ -z \"$b\" ] && { echo 'nothing to delete'; return 0; }; echo \"$b\" | xargs -n1 git branch -d; }; f"
