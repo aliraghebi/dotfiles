@@ -110,6 +110,10 @@ setopt PUSHD_IGNORE_DUPS
 # Aliases
 if [[ "$(uname -s)" == "Darwin" ]]; then
   alias ls='ls -G'
+  # Git SSH signing runs ssh-keygen, which ignores UseKeychain/AddKeysToAgent,
+  # so keys must already be in the agent. Loads keys stored with
+  # `ssh-add --apple-use-keychain`; the agent starts empty after each reboot.
+  ssh-add -l >/dev/null 2>&1 || ssh-add --apple-load-keychain -q 2>/dev/null
 else
   alias ls='ls --color=auto'
 fi
