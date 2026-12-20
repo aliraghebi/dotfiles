@@ -67,6 +67,15 @@
 	# delete local branches already merged into HEAD, keeping the long-lived ones
 	cleanup = "!f() { cur=$(git rev-parse --abbrev-ref HEAD); b=$(git branch --format='%(refname:short)' --merged HEAD | grep -vxE \"main|master|dev|develop|$cur\"); [ -z \"$b\" ] && { echo 'nothing to delete'; return 0; }; echo \"$b\" | xargs -n1 git branch -d; }; f"
 
+; Sign with SSH keys. The key itself and commit.gpgSign live in config.local,
+; so a machine without a key never fails to commit.
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	; Holds an email, so it is machine-local. Only `git log --show-signature`
+	; and `verify-commit` read it; a missing file never blocks a commit.
+	allowedSignersFile = ~/.config/git/allowed_signers
+
 ; Machine-local settings (credential helper, signing keys) — never tracked.
 ; Last in the file so it overrides everything above. Missing file is ignored.
 [include]
