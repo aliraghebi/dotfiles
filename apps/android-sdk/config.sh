@@ -11,9 +11,14 @@ sdkmanager --sdk_root="$sdk_root" --licenses < <(yes) >/dev/null
 
 info "Installing Android SDK packages"
 sdkmanager --sdk_root="$sdk_root" \
+  "cmdline-tools;latest" \
   "platform-tools" \
   "platforms;android-35" \
+  "platforms;android-37.0" \
+  "sources;android-37.0" \
   "build-tools;35.0.0" \
+  "build-tools;36.0.0" \
+  "ndk;28.2.13676358" \
   "emulator" \
   "system-images;android-35;google_apis;arm64-v8a"
 ok "Android SDK ready at $sdk_root"

@@ -18,6 +18,8 @@ defaults write com.apple.assistant.support 'Siri Data Sharing Opt-In Status' -in
 # ── General UI/UX ─────────────────────────────────────────────────────────────
 # Dark mode
 defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
+# Dark app icons (Settings → Appearance → Icon & widget style)
+defaults write NSGlobalDomain AppleIconAppearanceTheme -string "RegularDark"
 
 # Disable "Are you sure you want to open this application?" dialog
 defaults write com.apple.LaunchServices LSQuarantine -bool false
@@ -37,7 +39,16 @@ defaults write NSGlobalDomain InitialKeyRepeat -int 15
 /usr/libexec/PlistBuddy ~/Library/Preferences/com.apple.symbolichotkeys.plist \
     -c "Set AppleSymbolicHotKeys:61:enabled false" 2>/dev/null || true
 
-# Apply keyboard shortcut changes
+# Persian – Standard input source (internally "Persian-ISIRI 2901")
+osascript -l JavaScript "$APP_DIR/enable-input-source.js" com.apple.keylayout.Persian-ISIRI2901
+
+# Show the input source switcher in the menu bar
+defaults write com.apple.TextInputMenu visible -bool true
+
+# Globe/fn key switches input source (1) instead of opening the emoji panel (2)
+defaults write com.apple.HIToolbox AppleFnUsageType -int 1
+
+# Apply keyboard shortcut and input source changes
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 
 # ── sudo via Touch ID ─────────────────────────────────────────────────────────
@@ -159,6 +170,7 @@ killall cfprefsd 2>/dev/null || true
 killall Finder 2>/dev/null || true
 killall Dock 2>/dev/null || true
 killall SystemUIServer 2>/dev/null || true
+killall TextInputMenuAgent 2>/dev/null || true
 
 ok "macOS defaults applied"
 
