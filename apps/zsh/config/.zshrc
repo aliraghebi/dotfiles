@@ -147,3 +147,11 @@ arvan() {
   key="$(security find-generic-password -a "$USER" -s arvan-infra -w)" || return 1
   TF_VAR_arvan_api_key="$key" "$@"
 }
+
+
+hetzner() {
+  local key
+  key="$(security find-generic-password -a "$USER" -s hetzner-infra -w)" || return 1
+  HCLOUD_TOKEN="$key" "$@"
+}
+
