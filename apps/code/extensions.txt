@@ -1,0 +1,53 @@
+# Theme and editor
+GitHub.github-vscode-theme
+PKief.material-icon-theme
+usernamehw.errorlens
+EditorConfig.EditorConfig
+
+# PHP / Laravel
+bmewburn.vscode-intelephense-client
+laravel.vscode-laravel
+onecentlin.laravel-blade
+open-southeners.laravel-pint
+SanderRonde.phpstan-vscode
+recca0120.vscode-phpunit
+xdebug.php-debug
+mikestead.dotenv
+
+# Flutter / Dart
+Dart-Code.dart-code
+Dart-Code.flutter
+localizely.flutter-intl
+
+# Swift, Go, Python
+swiftlang.swift-vscode
+golang.go
+ms-python.python
+
+# Web
+esbenp.prettier-vscode
+dbaeumer.vscode-eslint
+bradlc.vscode-tailwindcss
+
+# Databases
+mtxr.sqltools
+mtxr.sqltools-driver-pg
+Redis.redis-for-vscode
+
+# Infra
+ms-azuretools.vscode-containers
+docker.docker
+ms-kubernetes-tools.vscode-kubernetes-tools
+redhat.vscode-yaml
+redhat.ansible
+tamasfe.even-better-toml
+timonwong.shellcheck
+nefrob.vscode-just-syntax
+mechatroner.rainbow-csv
+
+# Git / tooling
+eamodio.gitlens
+GitHub.vscode-pull-request-github
+GitLab.gitlab-workflow
+anthropic.claude-code
+WakaTime.vscode-wakatime

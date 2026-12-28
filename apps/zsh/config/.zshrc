@@ -140,3 +140,10 @@ export PATH="$HOME/Library/Android/sdk/platform-tools:$PATH"
 
 # Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
 case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
+
+
+arvan() {
+  local key
+  key="$(security find-generic-password -a "$USER" -s arvan-infra -w)" || return 1
+  TF_VAR_arvan_api_key="$key" "$@"
+}

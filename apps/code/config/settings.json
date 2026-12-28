@@ -1,35 +1,88 @@
 {
+  "window.zoomLevel": 1,
+  "workbench.colorTheme": "GitHub Dark Default",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.startupEditor": "none",
+  "workbench.editor.showTabs": "multiple",
+
   "editor.fontFamily": "JetBrains Mono, Menlo, Monaco, monospace",
   "editor.fontSize": 16,
   "editor.lineHeight": 1.6,
+  "editor.fontLigatures": true,
   "editor.insertSpaces": true,
   "editor.formatOnSave": true,
   "editor.minimap.enabled": false,
   "editor.renderWhitespace": "boundary",
   "editor.cursorBlinking": "smooth",
   "editor.smoothScrolling": true,
-  "editor.wordWrap": "off",
   "editor.suggestSelection": "first",
   "editor.bracketPairColorization.enabled": true,
-  "workbench.startupEditor": "none",
-  "workbench.editor.showTabs": "multiple",
+  "editor.guides.bracketPairs": "active",
+  "editor.stickyScroll.enabled": true,
+  "editor.linkedEditing": true,
+  "editor.codeActionsOnSave": { "source.organizeImports": "explicit" },
+
   "terminal.integrated.fontFamily": "JetBrains Mono, MesloLGS NF, monospace",
-  "terminal.integrated.fontSize": 16,
+  "terminal.integrated.fontSize": 15,
+  "terminal.integrated.lineHeight": 1.2,
+  "terminal.integrated.initialHint": false,
+
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
+  "files.autoSave": "onFocusChange",
+  "files.watcherExclude": {
+    "**/vendor/**": true,
+    "**/node_modules/**": true,
+    "**/.dart_tool/**": true,
+    "**/build/**": true,
+    "**/storage/framework/**": true
+  },
+  "search.exclude": {
+    "**/vendor": true,
+    "**/node_modules": true,
+    "**/.dart_tool": true,
+    "**/build": true
+  },
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
+  "diffEditor.ignoreTrimWhitespace": false,
+
+  "git.autofetch": true,
+  "git.confirmSync": false,
+
   "telemetry.telemetryLevel": "off",
-  "files.autoSave": "onFocusChange",
-  "window.zoomLevel": 1,
+  "redhat.telemetry.enabled": false,
+  "chat.disableAIFeatures": true,
   "claudeCode.preferredLocation": "panel",
-  "terminal.integrated.initialHint": false,
-  "gitlens.ai.model": "vscode",
-  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
-  "workbench.iconTheme": "material-icon-theme",
+
+  "php.validate.enable": false,
+  "php.suggest.basic": false,
+  "intelephense.format.enable": false,
   "laravel-pint.enable": true,
-  "[php]": {
-    "editor.defaultFormatter": "open-southeners.laravel-pint"
+  "[php]": { "editor.defaultFormatter": "open-southeners.laravel-pint" },
+
+  "[dart]": {
+    "editor.defaultFormatter": "Dart-Code.dart-code",
+    "editor.rulers": [80],
+    "editor.selectionHighlight": false,
+    "editor.tabCompletion": "onlySnippets",
+    "editor.wordBasedSuggestions": "off"
   },
-  "workbench.colorTheme": "Dark+"
+
+  "[go]": { "editor.defaultFormatter": "golang.go" },
+
+  "prettier.requireConfig": true,
+  "[javascript][typescript][javascriptreact][typescriptreact][json][jsonc][css][scss][html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[yaml]": { "editor.defaultFormatter": "redhat.vscode-yaml" },
+  "[toml]": { "editor.defaultFormatter": "tamasfe.even-better-toml" },
+
+  "claudeCode.newLook": true,
+  "git.openRepositoryInParentFolders": "never",
+  "window.nativeTabs": true,
+  "window.openFoldersInNewWindow": "on",
+  "window.newWindowDimensions": "fullscreen",
+  "window.restoreFullscreen": true,
+  "dart.openDevTools": "flutter"
 }
