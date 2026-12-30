@@ -55,6 +55,7 @@ plugins=(
 
 # Python
 export VIRTUALENV_SYSTEM_SITE_PACKAGES=true
+export PYTHONWARNINGS="ignore:DSA is deprecated:UserWarning"
 
 if command -v pyenv >/dev/null 2>&1 && [[ -z "$VIRTUAL_ENV" ]]; then
   export PYENV_ROOT="$HOME/.pyenv"
@@ -141,17 +142,6 @@ export PATH="$HOME/Library/Android/sdk/platform-tools:$PATH"
 # Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
 case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
 
+export SOPS_AGE_KEY_CMD='security find-generic-password -s sops-age -w'
 
-arvan() {
-  local key
-  key="$(security find-generic-password -a "$USER" -s arvan-infra -w)" || return 1
-  TF_VAR_arvan_api_key="$key" "$@"
-}
-
-
-hetzner() {
-  local key
-  key="$(security find-generic-password -a "$USER" -s hetzner-infra -w)" || return 1
-  HCLOUD_TOKEN="$key" "$@"
-}
 
