@@ -8,19 +8,19 @@ export LANG="en_US.UTF-8"
 export LANGUAGE="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
 
-# Editor / terminal
-EDITOR="$(command -v nvim)"
-export EDITOR
-SUDO_EDITOR="$(command -v nvim)"
-export SUDO_EDITOR
-TERM=xterm-256color
-export TERM
-
 # Homebrew — .zprofile is not tracked, so a fresh machine would have no brew on PATH
 for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
   [[ -x "$_brew" ]] && { eval "$("$_brew" shellenv)"; break; }
 done
 unset _brew
+
+# Editor / terminal — after Homebrew, which provides nvim. .zshenv sets the
+# plain-name default, so a missing nvim must not blank it.
+if command -v nvim >/dev/null 2>&1; then
+  EDITOR="$(command -v nvim)"
+  export EDITOR SUDO_EDITOR="$EDITOR"
+fi
+export TERM=xterm-256color
 
 # PATH additions
 [[ -d "$HOME/bin" ]] && path+=("$HOME/bin")
@@ -30,6 +30,10 @@ unset _brew
 # Oh My Zsh
 export ZSH="${ZSH:-$HOME/.oh-my-zsh}"
 DISABLE_AUTO_TITLE='true'
+
+# oh-my-zsh runs compinit itself; running it again here would double its cost
+ZSH_COMPDUMP="$XDG_CACHE_HOME/zsh/zcompdump"
+[[ -d "$XDG_CACHE_HOME/zsh" ]] || mkdir -p "$XDG_CACHE_HOME/zsh"
 
 ZSH_THEME="gnzh"
 
@@ -88,10 +92,8 @@ fi
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=100000
 SAVEHIST=100000
-setopt INC_APPEND_HISTORY
 setopt SHARE_HISTORY
 setopt HIST_EXPIRE_DUPS_FIRST
-setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_FIND_NO_DUPS
 setopt HIST_SAVE_NO_DUPS
@@ -102,7 +104,6 @@ bindkey '\e[A' history-substring-search-up
 bindkey '\e[B' history-substring-search-down
 
 # Completion
-autoload -Uz compinit && compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
 # fzf-tab replaces the built-in menu; the pattern matches oh-my-zsh's to override it
 zstyle ':completion:*:*:*:*:*' menu no
 zstyle ':completion:*' menu no
