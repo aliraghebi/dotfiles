@@ -7,7 +7,7 @@ upgrade() {
   fi
 
   local plugin plugin_dir
-  for plugin in zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search; do
+  for plugin in fzf-tab zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search; do
     plugin_dir="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/$plugin"
     [[ -d "$plugin_dir/.git" ]] || continue
     info "Updating $plugin"

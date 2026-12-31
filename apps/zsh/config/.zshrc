@@ -47,6 +47,8 @@ plugins=(
   kubectl
   gh
   copypath
+  fzf
+  fzf-tab                   # after fzf (both bind Tab), before widget-wrapping plugins
   zsh-autosuggestions
   zsh-history-substring-search
   zsh-syntax-highlighting   # must be last
@@ -101,7 +103,31 @@ bindkey '\e[B' history-substring-search-down
 
 # Completion
 autoload -Uz compinit && compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
-zstyle ':completion:*' menu select
+# fzf-tab replaces the built-in menu; the pattern matches oh-my-zsh's to override it
+zstyle ':completion:*:*:*:*:*' menu no
+zstyle ':completion:*' menu no
+# oh-my-zsh's matchers plus a fuzzy fallback, so `ssh mgm1` finds mgmt-1
+zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' 'r:|=*' 'l:|=* r:|=*' 'r:|?=**'
+
+# zsh only offers ~/.ssh/config hosts when nothing in known_hosts or /etc/hosts
+# matches, which hides them from the picker — feed it one merged list instead
+_ssh_known_names() {
+  awk '
+    { sub(/#.*/, "") }
+    FILENAME == "/etc/hosts" { for (i = 2; i <= NF; i++) print $i; next }
+    FILENAME ~ /known_hosts$/ {
+      if ($1 ~ /^[|@]/) next
+      n = split($1, h, ",")
+      for (i = 1; i <= n; i++) {
+        gsub(/^\[|\]:[0-9]+$/, "", h[i])
+        if (h[i] !~ /^[0-9.]+$|[:*?]/) print h[i]
+      }
+      next
+    }
+    tolower($1) == "host" { for (i = 2; i <= NF; i++) if ($i !~ /[*?!%]/) print $i }
+  ' /etc/hosts "$HOME"/.ssh/known_hosts(N) "$HOME"/.ssh/config(N) "$HOME"/.ssh/config.d/*(N)
+}
+zstyle -e ':completion:*:hosts' hosts 'reply=(${(fu)"$(_ssh_known_names)"})'
 
 # Navigation
 setopt AUTO_CD
@@ -143,5 +169,3 @@ export PATH="$HOME/Library/Android/sdk/platform-tools:$PATH"
 case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
 
 export SOPS_AGE_KEY_CMD='security find-generic-password -s sops-age -w'
-
-
