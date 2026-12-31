@@ -8,19 +8,18 @@ export LANG="en_US.UTF-8"
 export LANGUAGE="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
 
-# Editor / terminal
-EDITOR="$(command -v nvim)"
-export EDITOR
-SUDO_EDITOR="$(command -v nvim)"
-export SUDO_EDITOR
-TERM=xterm-256color
-export TERM
-
 # Homebrew — .zprofile is not tracked, so a fresh machine would have no brew on PATH
 for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
   [[ -x "$_brew" ]] && { eval "$("$_brew" shellenv)"; break; }
 done
 unset _brew
+
+# Editor — after Homebrew, which provides nvim. .zshenv sets the
+# plain-name default, so a missing nvim must not blank it.
+if command -v nvim >/dev/null 2>&1; then
+  EDITOR="$(command -v nvim)"
+  export EDITOR SUDO_EDITOR="$EDITOR"
+fi
 
 # PATH additions
 [[ -d "$HOME/bin" ]] && path+=("$HOME/bin")
@@ -30,6 +29,10 @@ unset _brew
 # Oh My Zsh
 export ZSH="${ZSH:-$HOME/.oh-my-zsh}"
 DISABLE_AUTO_TITLE='true'
+
+# oh-my-zsh runs compinit itself; running it again here would double its cost
+ZSH_COMPDUMP="$XDG_CACHE_HOME/zsh/zcompdump"
+[[ -d "$XDG_CACHE_HOME/zsh" ]] || mkdir -p "$XDG_CACHE_HOME/zsh"
 
 ZSH_THEME="gnzh"
 
@@ -47,6 +50,8 @@ plugins=(
   kubectl
   gh
   copypath
+  fzf
+  fzf-tab                   # after fzf (both bind Tab), before widget-wrapping plugins
   zsh-autosuggestions
   zsh-history-substring-search
   zsh-syntax-highlighting   # must be last
@@ -86,10 +91,8 @@ fi
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=100000
 SAVEHIST=100000
-setopt INC_APPEND_HISTORY
 setopt SHARE_HISTORY
 setopt HIST_EXPIRE_DUPS_FIRST
-setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_FIND_NO_DUPS
 setopt HIST_SAVE_NO_DUPS
@@ -100,8 +103,31 @@ bindkey '\e[A' history-substring-search-up
 bindkey '\e[B' history-substring-search-down
 
 # Completion
-autoload -Uz compinit && compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
-zstyle ':completion:*' menu select
+# fzf-tab replaces the built-in menu; the pattern matches oh-my-zsh's to override it
+zstyle ':completion:*:*:*:*:*' menu no
+zstyle ':completion:*' menu no
+# oh-my-zsh's matchers plus a fuzzy fallback, so `ssh mgm1` finds mgmt-1
+zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' 'r:|=*' 'l:|=* r:|=*' 'r:|?=**'
+
+# zsh only offers ~/.ssh/config hosts when nothing in known_hosts or /etc/hosts
+# matches, which hides them from the picker — feed it one merged list instead
+_ssh_known_names() {
+  awk '
+    { sub(/#.*/, "") }
+    FILENAME == "/etc/hosts" { for (i = 2; i <= NF; i++) print $i; next }
+    FILENAME ~ /known_hosts$/ {
+      if ($1 ~ /^[|@]/) next
+      n = split($1, h, ",")
+      for (i = 1; i <= n; i++) {
+        gsub(/^\[|\]:[0-9]+$/, "", h[i])
+        if (h[i] !~ /^[0-9.]+$|[:*?]/) print h[i]
+      }
+      next
+    }
+    tolower($1) == "host" { for (i = 2; i <= NF; i++) if ($i !~ /[*?!%]/) print $i }
+  ' /etc/hosts "$HOME"/.ssh/known_hosts(N) "$HOME"/.ssh/config(N) "$HOME"/.ssh/config.d/*(N)
+}
+zstyle -e ':completion:*:hosts' hosts 'reply=(${(fu)"$(_ssh_known_names)"})'
 
 # Navigation
 setopt AUTO_CD
@@ -144,4 +170,7 @@ case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bi
 
 export SOPS_AGE_KEY_CMD='security find-generic-password -s sops-age -w'
 
-
+# Bitwarden SSH agent — only when its socket exists, else keep the system agent
+if [[ -S "$HOME/.bitwarden-ssh-agent.sock" ]]; then
+  export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
+fi
