@@ -170,3 +170,8 @@ export PATH="$HOME/Library/Android/sdk/platform-tools:$PATH"
 case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
 
 export SOPS_AGE_KEY_CMD='security find-generic-password -s sops-age -w'
+
+# Bitwarden SSH agent — only when its socket exists, else keep the system agent
+if [[ -S "$HOME/.bitwarden-ssh-agent.sock" ]]; then
+  export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
+fi
