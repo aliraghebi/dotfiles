@@ -14,13 +14,12 @@ for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbr
 done
 unset _brew
 
-# Editor / terminal — after Homebrew, which provides nvim. .zshenv sets the
+# Editor — after Homebrew, which provides nvim. .zshenv sets the
 # plain-name default, so a missing nvim must not blank it.
 if command -v nvim >/dev/null 2>&1; then
   EDITOR="$(command -v nvim)"
   export EDITOR SUDO_EDITOR="$EDITOR"
 fi
-export TERM=xterm-256color
 
 # PATH additions
 [[ -d "$HOME/bin" ]] && path+=("$HOME/bin")
